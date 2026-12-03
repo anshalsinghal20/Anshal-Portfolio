@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120" />
+      <stop offset="100%" stop-color="#030712" />
+    </linearGradient>
+    <linearGradient id="accentPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+    <filter id="purpleGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#a855f7" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="360" fill="url(#bg3)"/>
+
+  <!-- Geometric accent curves in background -->
+  <circle cx="500" cy="80" r="140" fill="none" stroke="#6366f1" stroke-width="1" stroke-dasharray="4 8" opacity="0.3"/>
+  <circle cx="80" cy="300" r="100" fill="none" stroke="#a855f7" stroke-width="1" stroke-dasharray="6 6" opacity="0.25"/>
+
+  <!-- Device Mockup: Mobile & Desktop UI Composition -->
+  <g transform="translate(60, 45)" filter="url(#purpleGlow)">
+    <!-- Desktop Tablet Window -->
+    <rect width="360" height="240" rx="10" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+    <path d="M 0 10 Q 0 0 10 0 L 350 0 Q 360 0 360 10 L 360 28 L 0 28 Z" fill="#1e293b"/>
+    <circle cx="16" cy="14" r="4" fill="#ef4444"/>
+    <circle cx="28" cy="14" r="4" fill="#f59e0b"/>
+    <circle cx="40" cy="14" r="4" fill="#10b981"/>
+
+    <!-- Content mockup -->
+    <rect x="25" y="45" width="140" height="12" rx="6" fill="#f8fafc"/>
+    <rect x="25" y="65" width="220" height="8" rx="4" fill="#64748b"/>
+    <rect x="25" y="80" width="180" height="8" rx="4" fill="#64748b"/>
+    <rect x="25" y="105" width="80" height="24" rx="6" fill="url(#accentPurple)"/>
+
+    <!-- Grid cards -->
+    <rect x="25" y="145" width="95" height="70" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <rect x="35" y="160" width="40" height="8" rx="4" fill="#a855f7"/>
+    <rect x="35" y="180" width="70" height="6" rx="3" fill="#64748b"/>
+
+    <rect x="135" y="145" width="95" height="70" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <rect x="145" y="160" width="40" height="8" rx="4" fill="#6366f1"/>
+    <rect x="145" y="180" width="70" height="6" rx="3" fill="#64748b"/>
+
+    <rect x="245" y="145" width="95" height="70" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <rect x="255" y="160" width="40" height="8" rx="4" fill="#38bdf8"/>
+    <rect x="255" y="180" width="70" height="6" rx="3" fill="#64748b"/>
+
+    <!-- Mobile Device overlapping on right -->
+    <g transform="translate(340, 20)">
+      <rect width="130" height="230" rx="18" fill="#020617" stroke="#475569" stroke-width="2"/>
+      <rect x="40" y="8" width="50" height="6" rx="3" fill="#334155"/>
+      <!-- Mobile screen content -->
+      <rect x="10" y="24" width="110" height="190" rx="10" fill="#0f172a"/>
+      <circle cx="65" cy="55" r="18" fill="url(#accentPurple)"/>
+      <rect x="25" y="85" width="80" height="8" rx="4" fill="#f8fafc"/>
+      <rect x="35" y="100" width="60" height="6" rx="3" fill="#64748b"/>
+      <rect x="20" y="120" width="90" height="35" rx="6" fill="#1e293b"/>
+      <rect x="20" y="165" width="90" height="35" rx="6" fill="#1e293b"/>
+    </g>
+  </g>
+
+  <!-- Overlay Watermark Pill -->
+  <g transform="translate(210, 312)">
+    <rect width="180" height="26" rx="13" fill="#0b0f19" stroke="#334155" stroke-width="1"/>
+    <text x="90" y="17" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#a855f7" text-anchor="middle">MODERN UI / FULL STACK</text>
+  </g>
+</svg>
