@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="codeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <filter id="termGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#10b981" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="360" fill="url(#bg2)"/>
+
+  <!-- Background decorative binary bits -->
+  <g font-family="'JetBrains Mono', monospace" font-size="12" fill="#1e293b" opacity="0.4">
+    <text x="30" y="40">01000001 01001100 01000111 01001111</text>
+    <text x="30" y="330">01010011 01011001 01010011 01010100</text>
+    <text x="380" y="40">O(V + E) • O(log N) • DFS/BFS</text>
+    <text x="400" y="330">MEM: OK • THREADS: ACTIVE</text>
+  </g>
+
+  <!-- Terminal Window Frame -->
+  <g transform="translate(60, 45)" filter="url(#termGlow)">
+    <rect width="480" height="260" rx="12" fill="#0d1117" stroke="#1f2937" stroke-width="1.5"/>
+    
+    <!-- Title bar -->
+    <path d="M 0 12 Q 0 0 12 0 L 468 0 Q 480 0 480 12 L 480 34 L 0 34 Z" fill="#161b22"/>
+    <circle cx="20" cy="17" r="4.5" fill="#ef4444"/>
+    <circle cx="36" cy="17" r="4.5" fill="#f59e0b"/>
+    <circle cx="52" cy="17" r="4.5" fill="#10b981"/>
+    <text x="240" y="21" font-family="'JetBrains Mono', monospace" font-size="10" fill="#9ca3af" text-anchor="middle">terminal ~ anshal@gla-workstation: ~/algorithms</text>
+
+    <!-- Code & Graph Content -->
+    <g transform="translate(25, 52)" font-family="'JetBrains Mono', monospace" font-size="11">
+      <text x="0" y="15" fill="#38bdf8">$ <tspan fill="#e2e8f0">./run_visualizer --graph --optimized</tspan></text>
+      <text x="0" y="35" fill="#10b981">[INFO] Graph Loaded: 14 Vertices, 22 Directed Edges</text>
+      <text x="0" y="55" fill="#94a3b8">[STATUS] Running Dijkstra Shortest Path Engine...</text>
+      <text x="0" y="75" fill="#cbd5e1">> Source Node: (0) Mathura-Hub</text>
+      <text x="0" y="95" fill="#cbd5e1">> Target Node: (7) Endpoint-Alpha</text>
+      <text x="0" y="115" fill="#f59e0b">> Optimal Cost: 42 units | Operations: 128 ops</text>
+      <text x="0" y="135" fill="#10b981">✔ Execution Completed in 0.042 ms [Memory: 4.2 MB]</text>
+    </g>
+
+    <!-- Visual Graph Node Network -->
+    <g transform="translate(320, 100)">
+      <!-- Node Connections -->
+      <line x1="20" y1="30" x2="70" y2="10" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3 3"/>
+      <line x1="20" y1="30" x2="60" y2="70" stroke="#10b981" stroke-width="2"/>
+      <line x1="70" y1="10" x2="110" y2="40" stroke="#38bdf8" stroke-width="2"/>
+      <line x1="60" y1="70" x2="110" y2="40" stroke="#10b981" stroke-width="2.5"/>
+      <line x1="60" y1="70" x2="80" y2="110" stroke="#6366f1" stroke-width="1.5"/>
+
+      <!-- Nodes -->
+      <circle cx="20" cy="30" r="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+      <text x="20" y="34" font-family="'JetBrains Mono'" font-size="10" fill="#38bdf8" text-anchor="middle">S</text>
+
+      <circle cx="70" cy="10" r="10" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+      <text x="70" y="14" font-family="'JetBrains Mono'" font-size="9" fill="#94a3b8" text-anchor="middle">A</text>
+
+      <circle cx="60" cy="70" r="11" fill="#0f172a" stroke="#10b981" stroke-width="2"/>
+      <text x="60" y="74" font-family="'JetBrains Mono'" font-size="9" fill="#10b981" text-anchor="middle">B</text>
+
+      <circle cx="80" cy="110" r="9" fill="#0f172a" stroke="#6366f1" stroke-width="1.5"/>
+      <text x="80" y="113" font-family="'JetBrains Mono'" font-size="8" fill="#a5b4fc" text-anchor="middle">C</text>
+
+      <circle cx="110" cy="40" r="13" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>
+      <text x="110" y="44" font-family="'JetBrains Mono'" font-size="10" fill="#34d399" text-anchor="middle">T</text>
+    </g>
+  </g>
+
+  <!-- Overlay Watermark Pill -->
+  <g transform="translate(210, 312)">
+    <rect width="180" height="26" rx="13" fill="#0b0f19" stroke="#334155" stroke-width="1"/>
+    <text x="90" y="17" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#10b981" text-anchor="middle">ALGORITHMS / SYSTEMS</text>
+  </g>
+</svg>

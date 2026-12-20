@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="certBg1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#030712" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+
+  <rect width="500" height="320" rx="16" fill="url(#certBg1)"/>
+  
+  <!-- Outer subtle certificate border -->
+  <rect x="18" y="18" width="464" height="284" rx="12" fill="none" stroke="url(#borderGrad)" stroke-width="1.5" stroke-opacity="0.6"/>
+  <rect x="26" y="26" width="448" height="268" rx="8" fill="#0b0f19" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Corner embellishments -->
+  <path d="M 36 50 L 36 36 L 50 36" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M 464 50 L 464 36 L 450 36" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M 36 270 L 36 284 L 50 284" fill="none" stroke="#38bdf8" stroke-width="2"/>
+  <path d="M 464 270 L 464 284 L 450 284" fill="none" stroke="#38bdf8" stroke-width="2"/>
+
+  <!-- Watermark badge/seal -->
+  <g transform="translate(400, 225)">
+    <circle cx="0" cy="0" r="32" fill="#0f172a" stroke="url(#goldGrad)" stroke-width="2"/>
+    <circle cx="0" cy="0" r="26" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="3 3"/>
+    <!-- Star icon -->
+    <path d="M0 -14 L4 -4 L14 -4 L6 2 L9 12 L0 6 L-9 12 L-6 2 L-14 -4 L-4 -4 Z" fill="url(#goldGrad)"/>
+    <!-- Ribbon tails -->
+    <path d="M -12 24 L -18 44 L -4 38 L 0 44 L 4 38 L 18 44 L 12 24 Z" fill="url(#goldGrad)" opacity="0.8"/>
+  </g>
+
+  <!-- Certificate Content Mockup -->
+  <g transform="translate(50, 55)">
+    <!-- Header Icon -->
+    <rect width="36" height="36" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <path d="M12 18 L16 22 L24 14" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Title & Issuer -->
+    <text x="50" y="16" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" font-weight="700" fill="#38bdf8" letter-spacing="1">CERTIFICATE OF COMPLETION</text>
+    <text x="50" y="32" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="9" fill="#94a3b8">VERIFIED CREDENTIAL TEMPLATE</text>
+
+    <!-- Recipient line -->
+    <text x="0" y="75" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10" fill="#64748b">PROUDLY PRESENTED TO</text>
+    <text x="0" y="105" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">Anshal Singhal</text>
+
+    <!-- Course statement -->
+    <text x="0" y="135" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="11" fill="#94a3b8">For successfully completing the coursework in</text>
+    <text x="0" y="155" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="13" font-weight="700" fill="#e2e8f0">[Course / Skill Name - Add Yours]</text>
+
+    <!-- Metadata footer -->
+    <line x1="0" y1="185" x2="280" y2="185" stroke="#1e293b" stroke-width="1"/>
+    <text x="0" y="202" font-family="'JetBrains Mono', monospace" font-size="9" fill="#64748b">ISSUER: Coursera / NPTEL / HackerRank</text>
+    <text x="0" y="218" font-family="'JetBrains Mono', monospace" font-size="9" fill="#10b981">ID: VERIFIED-CREDENTIAL-KEY</text>
+  </g>
+</svg>
