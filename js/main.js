@@ -27,7 +27,7 @@ function initPasswordGate() {
 
   if (!lockScreen || !lockForm || !passwordInput) return;
 
-  const PORTFOLIO_PASSWORD = 'anshalhello';
+  const PORTFOLIO_PASSWORD = 'anshal singhal';
 
   if (toggleBtn) {
     const eyeOpen = toggleBtn.querySelector('.icon-eye-open');
@@ -200,7 +200,7 @@ function initTypingEffect() {
 
   const roles = [
     'Aspiring Software Engineer',
-    'B.Tech CSE Student (2nd Year)',
+    'B.Tech CSE Student',
     'GLA University, Mathura',
     'Java & DSA Enthusiast',
     'Data Analytics Explorer',

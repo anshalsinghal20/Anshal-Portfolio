@@ -68,6 +68,6 @@
     <circle cx="16" cy="13" r="4" fill="#10b981">
       <animate attributeName="opacity" values="1;0.4;1" dur="2s" repeatCount="indefinite"/>
     </circle>
-    <text x="73" y="17" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#e2e8f0" text-anchor="middle" letter-spacing="0.5">B.TECH CSE (2ND YR)</text>
+    <text x="73" y="17" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#e2e8f0" text-anchor="middle" letter-spacing="0.5">B.TECH CSE</text>
   </g>
 </svg>

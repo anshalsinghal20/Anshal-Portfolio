@@ -1,6 +1,6 @@
 # Anshal Singhal — Personal Portfolio Website
 
-A modern, high-performance personal portfolio website built with semantic **HTML5**, **CSS3**, and **JavaScript** for **Anshal Singhal**, 2nd-year B.Tech Computer Science and Engineering student at **GLA University, Mathura**.
+A modern, high-performance personal portfolio website built with semantic **HTML5**, **CSS3**, and **JavaScript** for **Anshal Singhal**, B.Tech Computer Science and Engineering student at **GLA University, Mathura**.
 
 ---
 
@@ -9,12 +9,11 @@ A modern, high-performance personal portfolio website built with semantic **HTML
 - **Dark & Professional Aesthetic**: Deep space slate background (`#07090e`), neon cyan/indigo gradients, subtle glassmorphism (`backdrop-filter: blur`), and clean typography.
 - **Internship-Ready Positioning**: Tailored for technical recruiters seeking motivated candidates in software engineering, Java development, and data analytics.
 - **Interactive Background**: HTML5 Canvas particle system featuring dynamic node connections and mouse interaction.
-- **Hero Dynamic Typing Effect**: Smooth dynamic role cycler (*"Aspiring Software Engineer"*, *"B.Tech CSE Student (2nd Year)"*, *"GLA University, Mathura"*, *"Java & DSA Enthusiast"*, *"Data Analytics Explorer"*).
+- **Hero Dynamic Typing Effect**: Smooth dynamic role cycler (*"Aspiring Software Engineer"*, *"B.Tech CSE Student"*, *"GLA University, Mathura"*, *"Java & DSA Enthusiast"*, *"Data Analytics Explorer"*).
 - **Accurate Profile Details**:
   - **University**: GLA University, Mathura
   - **Degree**: B.Tech Computer Science and Engineering
-  - **Duration**: 2025 – 2029
-  - **Status**: Currently Pursuing (2nd Year)
+  - **Status**: Currently Pursuing
   - **Class XII**: Mahi International School (CBSE, PCM, 2025)
   - **Class X**: M S Public School (CBSE, 2023)
   - **Core Focus**: Mathematics, Java, Data Structures & Algorithms, Data Analytics
@@ -30,10 +29,10 @@ A modern, high-performance personal portfolio website built with semantic **HTML
 
 ## 📋 Included Sections
 
-1. **Home / Hero**: Professional introduction tailored for internships, dynamic typing title, accurate 2nd-year bio, **Coming Soon** resume buttons, and working LinkedIn & GitHub profile links.
-2. **About Me**: Narrative highlighting B.Tech CSE (2nd Year) at GLA University, Mathura (2025 – 2029, Currently Pursuing), schooling from Mahi International School and M S Public School, and core pillars in Mathematics, Java, DSA, and Data Analytics.
+1. **Home / Hero**: Professional introduction tailored for internships, dynamic typing title, accurate bio, **Coming Soon** resume buttons, and working LinkedIn & GitHub profile links.
+2. **About Me**: Narrative highlighting B.Tech CSE at GLA University, Mathura (Currently Pursuing), schooling from Mahi International School and M S Public School, and core pillars in Mathematics, Java, DSA, and Data Analytics.
 3. **Education**: Vertical timeline featuring:
-   - **GLA University, Mathura** — B.Tech Computer Science and Engineering (Duration: 2025 – 2029, Status: Currently Pursuing)
+   - **GLA University, Mathura** — B.Tech Computer Science and Engineering (Status: Currently Pursuing)
    - **Mahi International School** — Class XII (CBSE, PCM, 2025)
    - **M S Public School** — Class X (CBSE, 2023)
 4. **Skills**: Honest breakdown with clear proficiency tags:
@@ -94,7 +93,7 @@ Anshal-Portfolio/
 │   └── main.js                # Vanilla JS: Canvas particles, typing animation, modals
 ├── assets/
 │   ├── favicon.svg            # Custom monogram favicon ("AS")
-│   ├── avatar.svg             # Developer illustration avatar with GLA 2nd Yr badge
+│   ├── avatar.svg             # Developer illustration avatar with B.Tech CSE badge
 │   ├── project-placeholder-3.svg # Portfolio preview graphic
 │   ├── project-upcoming.svg   # Future project placeholder graphic
 │   ├── cert-space.svg         # Genuine certificates placeholder graphic
@@ -104,4 +103,4 @@ Anshal-Portfolio/
 
 ---
 
-*Designed and developed for Anshal Singhal, 2nd-Year B.Tech CSE, GLA University, Mathura.*
+*Designed and developed for Anshal Singhal, B.Tech CSE, GLA University, Mathura.*
