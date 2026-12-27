@@ -16,8 +16,161 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ==========================================================================
-   0. PORTFOLIO PASSWORD GATE (Frontend-only access screen)
+   0. PORTFOLIO PASSWORD GATE & MATH CAPTCHA (Frontend-only access screen)
+   Note: Real authentication systems must verify both credentials and CAPTCHA
+   on a backend server. Here, the password is verified against a salted SHA-256
+   digest so no plaintext secret is stored in frontend JavaScript.
    ========================================================================== */
+const PASSWORD_SALT = 'anshal-portfolio-gate-v1:';
+const PASSWORD_HASH = '3a29f85e83dbfea5389e2a0282b0a6047ed36e93cc45d3bf0db55223c21d8453';
+
+function sha256FallbackHex(message) {
+  const bytes = new TextEncoder().encode(message);
+  const k = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  const h = [
+    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+    0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+  ];
+
+  const bitLen = bytes.length * 8;
+  const paddedLen = Math.ceil((bytes.length + 9) / 64) * 64;
+  const padded = new Uint8Array(paddedLen);
+  padded.set(bytes);
+  padded[bytes.length] = 0x80;
+
+  const view = new DataView(padded.buffer);
+  view.setUint32(paddedLen - 8, Math.floor(bitLen / 0x100000000), false);
+  view.setUint32(paddedLen - 4, bitLen >>> 0, false);
+
+  const w = new Uint32Array(64);
+  const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+
+  for (let offset = 0; offset < paddedLen; offset += 64) {
+    for (let i = 0; i < 16; i++) {
+      w[i] = view.getUint32(offset + i * 4, false);
+    }
+    for (let i = 16; i < 64; i++) {
+      const s0 = rotr(7, w[i - 15]) ^ rotr(18, w[i - 15]) ^ (w[i - 15] >>> 3);
+      const s1 = rotr(17, w[i - 2]) ^ rotr(19, w[i - 2]) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+
+    let [a, b, c, d, e, f, g, hh] = h;
+    for (let i = 0; i < 64; i++) {
+      const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+      const ch = (e & f) ^ (~e & g);
+      const temp1 = (hh + S1 + ch + k[i] + w[i]) >>> 0;
+      const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) >>> 0;
+
+      hh = g;
+      g = f;
+      f = e;
+      e = (d + temp1) >>> 0;
+      d = c;
+      c = b;
+      b = a;
+      a = (temp1 + temp2) >>> 0;
+    }
+
+    h[0] = (h[0] + a) >>> 0;
+    h[1] = (h[1] + b) >>> 0;
+    h[2] = (h[2] + c) >>> 0;
+    h[3] = (h[3] + d) >>> 0;
+    h[4] = (h[4] + e) >>> 0;
+    h[5] = (h[5] + f) >>> 0;
+    h[6] = (h[6] + g) >>> 0;
+    h[7] = (h[7] + hh) >>> 0;
+  }
+
+  return h.map((word) => word.toString(16).padStart(8, '0')).join('');
+}
+
+async function computeSha256Hex(message) {
+  if (window.crypto?.subtle) {
+    try {
+      const encoded = new TextEncoder().encode(message);
+      const buffer = await window.crypto.subtle.digest('SHA-256', encoded);
+      return Array.from(new Uint8Array(buffer))
+        .map((byte) => byte.toString(16).padStart(2, '0'))
+        .join('');
+    } catch {
+      // Fall back for non-secure file:// contexts where SubtleCrypto is restricted
+    }
+  }
+  return sha256FallbackHex(message);
+}
+
+function constantTimeEqual(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) {
+    return false;
+  }
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+async function verifyPortfolioPassword(candidate) {
+  const digest = await computeSha256Hex(`${PASSWORD_SALT}${candidate}`);
+  return constantTimeEqual(digest, PASSWORD_HASH);
+}
+
+function randomInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function generateMathCaptcha(previousCaptcha = null) {
+  const operations = ['+', '-', '×', '÷'];
+
+  for (let attempt = 0; attempt < 25; attempt++) {
+    const op = operations[randomInt(0, operations.length - 1)];
+    let left, right, answer;
+
+    if (op === '+') {
+      left = randomInt(2, 50);
+      right = randomInt(2, 50);
+      answer = left + right;
+    } else if (op === '-') {
+      left = randomInt(12, 60);
+      right = randomInt(1, left - 1);
+      answer = left - right;
+    } else if (op === '×') {
+      left = randomInt(2, 12);
+      right = randomInt(2, 12);
+      answer = left * right;
+    } else {
+      right = randomInt(2, 12);
+      answer = randomInt(2, 12);
+      left = right * answer;
+    }
+
+    const text = `${left} ${op} ${right} = ?`;
+    const isDuplicate = previousCaptcha && (
+      text === previousCaptcha.text ||
+      answer === previousCaptcha.answer ||
+      (attempt < 10 && op === previousCaptcha.op)
+    );
+
+    if (!isDuplicate) {
+      return { text, answer, op };
+    }
+  }
+
+  return { text: '14 + 9 = ?', answer: 23, op: '+' };
+}
+
 function initPasswordGate() {
   const lockScreen = document.getElementById('portfolio-lock-screen');
   const lockForm = document.getElementById('portfolio-lock-form');
@@ -25,9 +178,91 @@ function initPasswordGate() {
   const toggleBtn = document.getElementById('toggle-password-btn');
   const errorMsg = document.getElementById('lock-error-msg');
 
+  const captchaQuestionEl = document.getElementById('captcha-question');
+  const captchaInput = document.getElementById('captcha-answer-input');
+  const captchaRefreshBtn = document.getElementById('refresh-captcha-btn');
+  const captchaStatusIcon = document.getElementById('captcha-status-icon');
+  const captchaFeedbackMsg = document.getElementById('captcha-feedback-msg');
+
   if (!lockScreen || !lockForm || !passwordInput) return;
 
-  const PORTFOLIO_PASSWORD = 'anshal singhal';
+  let currentCaptcha = null;
+  let currentCaptchaState = 'empty';
+
+  function setFormError(message = '') {
+    if (!errorMsg) return;
+    if (message) {
+      errorMsg.className = 'form-status error lock-error';
+      errorMsg.textContent = message;
+    } else if (errorMsg.className !== 'form-status lock-error' || errorMsg.textContent) {
+      errorMsg.className = 'form-status lock-error';
+      errorMsg.textContent = '';
+    }
+  }
+
+  function applyCaptchaState(nextState) {
+    if (!captchaInput || !captchaStatusIcon || !captchaFeedbackMsg) return;
+    if (nextState === currentCaptchaState && nextState !== 'empty') return;
+    currentCaptchaState = nextState;
+
+    captchaInput.classList.remove('is-correct', 'is-wrong');
+    captchaStatusIcon.classList.remove('is-correct', 'is-wrong');
+    captchaFeedbackMsg.classList.remove('is-correct', 'is-wrong');
+
+    if (nextState === 'correct') {
+      captchaInput.classList.add('is-correct');
+      captchaStatusIcon.classList.add('is-correct');
+      captchaStatusIcon.textContent = '✓';
+      captchaFeedbackMsg.classList.add('is-correct');
+      captchaFeedbackMsg.textContent = 'Correct Answer';
+    } else if (nextState === 'wrong') {
+      captchaInput.classList.add('is-wrong');
+      captchaStatusIcon.classList.add('is-wrong');
+      captchaStatusIcon.textContent = '✗';
+      captchaFeedbackMsg.classList.add('is-wrong');
+      captchaFeedbackMsg.textContent = 'Incorrect Answer';
+    } else {
+      captchaStatusIcon.textContent = '';
+      captchaFeedbackMsg.textContent = '';
+    }
+  }
+
+  function validateCaptcha() {
+    if (!captchaInput || !currentCaptcha) return false;
+    const raw = captchaInput.value.trim();
+
+    if (!raw) {
+      applyCaptchaState('empty');
+      return false;
+    }
+
+    const isValidInteger = /^-?\d+$/.test(raw);
+    const isCorrect = isValidInteger && Number(raw) === currentCaptcha.answer;
+    applyCaptchaState(isCorrect ? 'correct' : 'wrong');
+    return isCorrect;
+  }
+
+  function refreshCaptcha({ focusInput = false } = {}) {
+    currentCaptcha = generateMathCaptcha(currentCaptcha);
+    if (captchaQuestionEl) {
+      captchaQuestionEl.textContent = currentCaptcha.text;
+    }
+    if (captchaInput) {
+      captchaInput.value = '';
+    }
+    applyCaptchaState('empty');
+    setFormError('');
+
+    if (captchaRefreshBtn) {
+      captchaRefreshBtn.classList.remove('is-spinning');
+      void captchaRefreshBtn.offsetWidth;
+      captchaRefreshBtn.classList.add('is-spinning');
+    }
+
+    if (focusInput && captchaInput) {
+      captchaInput.focus();
+    }
+  }
 
   if (toggleBtn) {
     const eyeOpen = toggleBtn.querySelector('.icon-eye-open');
@@ -48,33 +283,45 @@ function initPasswordGate() {
     });
   }
 
-  passwordInput.addEventListener('input', () => {
-    if (errorMsg && errorMsg.className !== 'form-status lock-error') {
-      errorMsg.className = 'form-status lock-error';
-      errorMsg.textContent = '';
-    }
-  });
+  passwordInput.addEventListener('input', () => setFormError(''));
 
-  lockForm.addEventListener('submit', (e) => {
+  if (captchaInput) {
+    captchaInput.addEventListener('input', () => {
+      validateCaptcha();
+      setFormError('');
+    });
+  }
+
+  if (captchaRefreshBtn) {
+    captchaRefreshBtn.addEventListener('click', () => {
+      refreshCaptcha({ focusInput: true });
+    });
+  }
+
+  refreshCaptcha();
+
+  lockForm.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    if (passwordInput.value === PORTFOLIO_PASSWORD) {
+    if (captchaInput && !validateCaptcha()) {
+      setFormError('Please solve the CAPTCHA correctly.');
+      captchaInput.focus();
+      return;
+    }
+
+    const isPasswordValid = await verifyPortfolioPassword(passwordInput.value);
+    if (isPasswordValid) {
       document.body.classList.remove('portfolio-locked');
       lockScreen.classList.add('unlocked');
       lockScreen.setAttribute('aria-hidden', 'true');
       passwordInput.value = '';
-      if (errorMsg) {
-        errorMsg.className = 'form-status lock-error';
-        errorMsg.textContent = '';
-      }
+      refreshCaptcha();
+      setFormError('');
       setTimeout(() => {
         lockScreen.style.display = 'none';
       }, 360);
     } else {
-      if (errorMsg) {
-        errorMsg.className = 'form-status error lock-error';
-        errorMsg.textContent = 'Incorrect password. Please try again.';
-      }
+      setFormError('Incorrect password. Please try again.');
       passwordInput.focus();
       passwordInput.select();
     }

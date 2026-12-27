@@ -125,6 +125,47 @@
           </button>
         </div>
 
+        <!-- Mathematical CAPTCHA -->
+        <div class="captcha-box" id="captcha-box">
+          <div class="captcha-header">
+            <label for="captcha-answer-input" class="captcha-label">Math Verification</label>
+            <span class="captcha-hint">Solve to unlock</span>
+          </div>
+
+          <div class="captcha-question-row">
+            <div id="captcha-question" class="captcha-question" aria-live="polite"></div>
+            <button
+              type="button"
+              id="refresh-captcha-btn"
+              class="captcha-refresh-btn"
+              aria-label="Generate new math question"
+              title="Refresh question"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="23 4 23 10 17 10"></polyline>
+                <polyline points="1 20 1 14 7 14"></polyline>
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="captcha-answer-row">
+            <input
+              type="text"
+              inputmode="numeric"
+              id="captcha-answer-input"
+              class="form-control captcha-input"
+              placeholder="Enter answer"
+              autocomplete="off"
+              aria-label="Mathematical CAPTCHA answer"
+              aria-describedby="captcha-feedback-msg"
+            >
+            <span id="captcha-status-icon" class="captcha-status-icon" aria-hidden="true"></span>
+          </div>
+
+          <div id="captcha-feedback-msg" class="captcha-feedback-msg" aria-live="polite"></div>
+        </div>
+
         <button type="submit" id="unlock-portfolio-btn" class="btn btn-primary lock-submit-btn">
           <span>Unlock Portfolio</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -563,7 +604,6 @@
                 </div>
                 <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
                   <span class="school-meta-pill">CBSE • PCM</span>
-                  <span class="timeline-badge">2025</span>
                 </div>
               </div>
 
@@ -598,7 +638,6 @@
                 </div>
                 <div style="display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
                   <span class="school-meta-pill">CBSE</span>
-                  <span class="timeline-badge">2023</span>
                 </div>
               </div>
 
